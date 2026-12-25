@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>대학생 할 일 관리 (To-Do)</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <main class="todo-app">
     <header class="app-header">
@@ -15,15 +17,10 @@
 
     <!-- 할 일 입력 영역 -->
     <form id="todoForm" class="input-row">
-      <input
-        id="todoInput"
-        type="text"
-        placeholder="할 일이나 과제를 입력하세요"
-        autocomplete="off"
-        aria-label="할 일 입력"
-      />
+      <input id="todoInput" type="text" placeholder="할 일이나 과제를 입력하세요" autocomplete="off" aria-label="할 일 입력" />
       <button id="addBtn" type="submit">추가</button>
     </form>
+    <p id="inputError" class="input-error" role="alert" aria-live="polite"></p>
 
     <!-- 필터 탭 & 남은 할 일 개수 -->
     <div class="toolbar">
@@ -41,14 +38,8 @@
         <span id="progressText">오늘 완료 0 / 0</span>
         <span id="progressPercent">0%</span>
       </div>
-      <div
-        id="progressTrack"
-        class="progress-track"
-        role="progressbar"
-        aria-valuemin="0"
-        aria-valuemax="100"
-        aria-valuenow="0"
-      >
+      <div id="progressTrack" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="0">
         <div id="progressBar" class="progress-fill"></div>
       </div>
     </div>
@@ -62,4 +53,5 @@
 
   <script src="app.js"></script>
 </body>
+
 </html>
