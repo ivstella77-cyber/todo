@@ -230,7 +230,7 @@ body {
 }
 
 /* 완료된 항목은 취소선 + 흐린 색 */
-.todo-item.complete .todo-text {
+.todo-item.completed .todo-text {
   text-decoration: line-through;
   color: var(--text-muted);
 }
