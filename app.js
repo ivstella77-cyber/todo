@@ -16,6 +16,12 @@ const progressText = document.getElementById('progressText');
 const progressPercent = document.getElementById('progressPercent');
 const progressTrack = document.getElementById('progressTrack');
 const progressBar = document.getElementById('progressBar');
+const inputError = document.getElementById('inputError');
+
+// 입력 오류 안내 문구 표시 / 지우기
+function showInputError(message) {
+  inputError.textContent = message;
+}
 
 // 저장된 할 일 목록 불러오기 (손상된 데이터가 있으면 빈 배열 반환)
 function loadTodos() {
@@ -103,8 +109,21 @@ function render() {
 function addTodo(text) {
   // 공백만 입력하거나 빈 문자열이면 추가되지 않도록 막기
   const trimmed = text.trim();
-  if (!trimmed) return;
+  if (!trimmed) {
+    showInputError('');
+    return false;
+  }
 
+  // 대소문자와 앞뒤 공백을 무시하고 중복 여부 확인
+  const isDuplicate = todos.some(
+    (todo) => todo.text.trim().toLowerCase() === trimmed.toLowerCase()
+  );
+  if (isDuplicate) {
+    showInputError('이미 등록된 할 일입니다.');
+    return false;
+  }
+
+  showInputError('');
   todos.push({
     id: Date.now() + Math.random(),
     text: trimmed,
@@ -112,6 +131,7 @@ function addTodo(text) {
   });
   saveTodos();
   render();
+  return true;
 }
 
 // 완료 여부 토글
@@ -133,9 +153,18 @@ function deleteTodo(id) {
 // 폼 제출(Enter 키 또는 "추가" 버튼 클릭) 처리
 todoForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  addTodo(todoInput.value);
-  todoInput.value = '';
+  const added = addTodo(todoInput.value);
+  if (added) {
+    todoInput.value = '';
+  }
   todoInput.focus();
+});
+
+// 다시 입력하기 시작하면 오류 문구 지우기
+todoInput.addEventListener('input', () => {
+  if (inputError.textContent) {
+    showInputError('');
+  }
 });
 
 // 필터 탭 클릭 처리
