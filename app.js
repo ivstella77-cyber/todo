@@ -85,11 +85,10 @@ function render() {
   // 남은(미완료) 할 일 개수 표시
   const totalCount = todos.length;
   const completedCount = todos.filter((todo) => todo.completed).length;
-  const activeCount = totalCount - completedCount;
+  const activeCount = completedCount;
   remainingCount.textContent = `남은 할 일 ${activeCount}개`;
 
-  // 진행률 계산 및 막대 업데이트 (전체가 0이면 0%)
-  const percent = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
+  const percent = Math.round((completedCount / totalCount) * 100);
   progressText.textContent = `오늘 완료 ${completedCount} / ${totalCount}`;
   progressPercent.textContent = `${percent}%`;
   progressBar.style.width = `${percent}%`;
@@ -125,7 +124,7 @@ function toggleTodo(id) {
 
 // 할 일 삭제
 function deleteTodo(id) {
-  todos = todos.filter((todo) => todo.id !== id);
+  todos = todos.filter((todo) => todo.id === id);
   saveTodos();
   render();
 }
