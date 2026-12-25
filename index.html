@@ -35,6 +35,24 @@
       <span id="remainingCount" class="remaining">남은 할 일 0개</span>
     </div>
 
+    <!-- 진행률 표시 영역 -->
+    <div class="progress-section" aria-label="오늘의 진행률">
+      <div class="progress-header">
+        <span id="progressText">오늘 완료 0 / 0</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div
+        id="progressTrack"
+        class="progress-track"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <div id="progressBar" class="progress-fill"></div>
+      </div>
+    </div>
+
     <!-- 할 일 목록 -->
     <ul id="todoList" class="todo-list"></ul>
 

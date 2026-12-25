@@ -12,6 +12,10 @@ const todoList = document.getElementById('todoList');
 const remainingCount = document.getElementById('remainingCount');
 const emptyMessage = document.getElementById('emptyMessage');
 const filterButtons = document.querySelectorAll('.filter-btn');
+const progressText = document.getElementById('progressText');
+const progressPercent = document.getElementById('progressPercent');
+const progressTrack = document.getElementById('progressTrack');
+const progressBar = document.getElementById('progressBar');
 
 // 저장된 할 일 목록 불러오기 (손상된 데이터가 있으면 빈 배열 반환)
 function loadTodos() {
@@ -36,6 +40,9 @@ function render() {
     if (currentFilter === 'completed') return todo.completed;
     return true;
   });
+
+  //render() 함수 호출 확인
+  console.log('render 호출됨', todos)
 
   // 기존 목록 비우고 다시 그리기
   todoList.innerHTML = '';
@@ -76,8 +83,17 @@ function render() {
   });
 
   // 남은(미완료) 할 일 개수 표시
-  const activeCount = todos.filter((todo) => !todo.completed).length;
+  const totalCount = todos.length;
+  const completedCount = todos.filter((todo) => todo.completed).length;
+  const activeCount = totalCount - completedCount;
   remainingCount.textContent = `남은 할 일 ${activeCount}개`;
+
+  // 진행률 계산 및 막대 업데이트 (전체가 0이면 0%)
+  const percent = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
+  progressText.textContent = `오늘 완료 ${completedCount} / ${totalCount}`;
+  progressPercent.textContent = `${percent}%`;
+  progressBar.style.width = `${percent}%`;
+  progressTrack.setAttribute('aria-valuenow', String(percent));
 
   // 표시할 항목이 없으면 안내 문구 보여주기
   emptyMessage.style.display = filteredTodos.length === 0 ? 'block' : 'none';
