@@ -11,7 +11,7 @@
 <body>
   <main class="todo-app">
     <header class="app-header">
-      <h1>📚 효으니의 할 일</h1>
+      <h1>📚 오늘의 할 일</h1>
       <p class="subtitle">과제와 일정을 가볍게 정리해 보세요.</p>
     </header>
 
@@ -20,6 +20,7 @@
       <input id="todoInput" type="text" placeholder="할 일이나 과제를 입력하세요" autocomplete="off" aria-label="할 일 입력" />
       <button id="addBtn" type="submit">추가</button>
     </form>
+    <p id="inputError" class="input-error" role="alert" aria-live="polite"></p>
 
     <!-- 필터 탭 & 남은 할 일 개수 -->
     <div class="toolbar">
