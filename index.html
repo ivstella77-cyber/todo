@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대학생 할 일 관리 (To-Do)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="todo-app">
+    <header class="app-header">
+      <h1>📚 오늘의 할 일</h1>
+      <p class="subtitle">과제와 일정을 가볍게 정리해 보세요.</p>
+    </header>
+
+    <!-- 할 일 입력 영역 -->
+    <form id="todoForm" class="input-row">
+      <input
+        id="todoInput"
+        type="text"
+        placeholder="할 일이나 과제를 입력하세요"
+        autocomplete="off"
+        aria-label="할 일 입력"
+      />
+      <button id="addBtn" type="submit">추가</button>
+    </form>
+
+    <!-- 필터 탭 & 남은 할 일 개수 -->
+    <div class="toolbar">
+      <div class="filters" role="tablist" aria-label="할 일 필터">
+        <button type="button" class="filter-btn active" data-filter="all">전체</button>
+        <button type="button" class="filter-btn" data-filter="active">진행중</button>
+        <button type="button" class="filter-btn" data-filter="completed">완료</button>
+      </div>
+      <span id="remainingCount" class="remaining">남은 할 일 0개</span>
+    </div>
+
+    <!-- 할 일 목록 -->
+    <ul id="todoList" class="todo-list"></ul>
+
+    <!-- 목록이 비었을 때 안내 문구 -->
+    <p id="emptyMessage" class="empty-message">표시할 할 일이 없습니다.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
